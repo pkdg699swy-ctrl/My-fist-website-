@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mom's Dream Garden ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: #80677d;
+  background: #f9edf5;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+#intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 28px;
+  background:
+    radial-gradient(ellipse at 50% 22%, #fff8df 0%, transparent 35%),
+    linear-gradient(180deg, #e8dff8, #f8dfea 55%, #e4efd9);
+}
+
+.intro-art {
+  font-size: 76px;
+  margin-bottom: 15px;
+  animation: float 4s ease-in-out infinite;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: normal;
+  line-height: 1.25;
+  color: #a7799b;
+  margin: 15px 0;
+}
+
+#intro p {
+  max-width: 310px;
+  line-height: 1.9;
+  color: #947c91;
+}
+
+.start, .next {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 27px;
+  color: white;
+  background: #c99ab9;
+  font-size: 15px;
+  box-shadow: 0 6px 18px #b78ba944;
+  margin-top: 18px;
+}
+
+#garden {
+  display: none;
+  min-height: 100vh;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #e9e3fa 0%,
+    #f9e4ec 31%,
+    #f9eacb 56%,
+    #dcebcf 100%
+  );
+}
+
+.sky {
+  height: 265px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: #fff2c6;
+  top: 45px;
+  left: calc(50% - 47px);
+  box-shadow: 0 0 50px 22px #fff3c877;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 54px;
+  opacity: .8;
+  animation: drift 13s ease-in-out infinite alternate;
+}
+.cloud.one { top: 30px; left: 5%; }
+.cloud.two { top: 105px; right: 3%; animation-delay: -5s; }
+.cloud.three { top: 155px; left: 28%; font-size: 38px; }
+
+@keyframes drift {
+  to { transform: translateX(22px); }
+}
+
+.star {
+  position: absolute;
+  color: #fff9dc;
+  animation: twinkle 2s infinite alternate;
+}
+.star:nth-of-type(5) { top: 50px; left: 42%; }
+.star:nth-of-type(6) { top: 130px; right: 24%; }
+.star:nth-of-type(7) { top: 75px; left: 18%; }
+
+@keyframes twinkle {
+  from { opacity: .3; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.hills {
+  height: 190px;
+  position: relative;
+  margin-top: -60px;
+}
+
+.hill {
+  position: absolute;
+  width: 120%;
+  height: 175px;
+  border-radius: 50% 50% 0 0;
+  bottom: 0;
+  left: -10%;
+  background: #c9dfbd;
+}
+.hill.back {
+  height: 135px;
+  width: 110%;
+  left: 25%;
+  background: #d9e9c9;
+  bottom: 35px;
+}
+.hill.front {
+  background: #b7d7aa;
+  height: 130px;
+  bottom: -15px;
+}
+
+.lake {
+  position: absolute;
+  width: 180px;
+  height: 55px;
+  background: linear-gradient(#d9e9ed, #f5e9d6);
+  border-radius: 50%;
+  top: 76px;
+  left: calc(50% - 90px);
+  box-shadow: 0 5px 18px #a4c6c455;
+}
+
+.lake::after {
+  content: "〰  〰  〰";
+  color: #fffdf2;
+  letter-spacing: 9px;
+  font-size: 12px;
+  line-height: 55px;
+}
+
+.tree {
+  position: absolute;
+  font-size: 65px;
+  z-index: 2;
+}
+.tree.left { left: 2%; bottom: 8px; }
+.tree.right { right: 1%; bottom: 2px; }
+
+.garden-content {
+  position: relative;
+  margin-top: -15px;
+  padding: 15px 15px 55px;
+  min-height: 530px;
+  background:
+    radial-gradient(ellipse at 20% 20%, #e7f2d4, transparent 40%),
+    linear-gradient(#b9d9ac, #d3e7c3);
+}
+
+.garden-content::before {
+  content: "🌼   ✿    🌷    ❀    🌼";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  color: #fff;
+  font-size: 19px;
+  opacity: .8;
+}
+
+.garden-heading {
+  position: relative;
+  z-index: 2;
+  padding-top: 20px;
+}
+
+.garden-heading h2 {
+  font-weight: normal;
+  font-size: 28px;
+  color: #829b79;
+  margin: 10px 0;
+}
+
+.garden-heading p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #718b70;
+}
+
+.butterflies {
+  font-size: 25px;
+  margin: 16px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.flower-stage {
+  min-height: 235px;
+  margin: 22px auto 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.flower-label {
+  font-size: 20px;
+  color: #fffdf5;
+  text-shadow: 0 2px 5px #64805d66;
+  margin-bottom: 12px;
+}
+
+.flower-button {
+  position: relative;
+  width: 155px;
+  height: 155px;
+  border: 0;
+  background: transparent;
+  display: block;
+  margin: auto;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.petals {
+  position: absolute;
+  width: 52px;
+  height: 70px;
+  top: 15px;
+  left: 51px;
+  background: var(--flower);
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: 50% 65px;
+  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+  box-shadow: inset -5px -7px 12px #ffffff55;
+}
+
+.petals:nth-child(1) { transform: rotate(0deg); }
+.petals:nth-child(2) { transform: rotate(60deg); }
+.petals:nth-child(3) { transform: rotate(120deg); }
+.petals:nth-child(4) { transform: rotate(180deg); }
+.petals:nth-child(5) { transform: rotate(240deg); }
+.petals:nth-child(6) { transform: rotate(300deg); }
+
+.flower-middle {
+  position: absolute;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  top: 69px;
+  left: 60px;
+  border-radius: 50%;
+  background: #fff0ad;
+  box-shadow: inset -3px -3px 7px #d9a95c55;
+}
+
+.stem {
+  position: absolute;
+  top: 126px;
+  left: 76px;
+  height: 55px;
+  width: 5px;
+  background: #709c70;
+  border-radius: 8px;
+}
+
+.leaf {
+  position: absolute;
+  top: 142px;
+  left: 78px;
+  width: 30px;
+  height: 16px;
+  background: #82b184;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-25deg);
+}
+
+.flower-button.opened .petals:nth-child(1) {
+  transform: translateY(-17px) rotate(0deg);
+}
+.flower-button.opened .petals:nth-child(2) {
+  transform: translate(17px,-7px) rotate(60deg);
+}
+.flower-button.opened .petals:nth-child(3) {
+  transform: translate(17px,10px) rotate(120deg);
+}
+.flower-button.opened .petals:nth-child(4) {
+  transform: translateY(17px) rotate(180deg);
+}
+.flower-button.opened .petals:nth-child(5) {
+  transform: translate(-17px,10px) rotate(240deg);
+}
+.flower-button.opened .petals:nth-child(6) {
+  transform: translate(-17px,-7px) rotate(300deg);
+}
+
+.hint {
+  font-size: 12px;
+  color: #fffdf4;
+  margin-top: 8px;
+}
+
+.message {
+  display: none;
+  max-width: 390px;
+  margin: 18px auto 25px;
+  padding: 25px 22px;
+  border-radius: 26px;
+  background: #fffaf0ee;
+  box-shadow: 0 8px 25px #6e8e6840;
+  line-height: 1.9;
+  animation: appear .7s ease;
+  position: relative;
+  z-index: 4;
+}
+
+.message h2 {
+  font-weight: normal;
+  font-size: 23px;
+  color: var(--heading);
+  margin: 0 0 13px;
+}
+
+.message p {
+  margin: 0;
+  font-size: 15px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(17px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.next {
+  background: var(--heading);
+}
+
+.progress {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #a18a8e;
+}
+
+#final {
+  display: none;
+  max-width: 400px;
+  margin: 25px auto;
+  padding: 30px 22px;
+  background: #fffaf0ee;
+  border-radius: 27px;
+  line-height: 1.9;
+  animation: appear .8s ease;
+  position: relative;
+  z-index: 4;
+}
+
+#final h2 {
+  color: #ba8ba6;
+  font-weight: normal;
+}
+
+#final .bouquet { font-size: 58px; }
+
+footer {
+  font-size: 12px;
+  color: #fffdf2;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<section id="intro">
+  <div class="intro-art">🦋 🌷 ✨</div>
+  <div style="letter-spacing:4px;font-size:11px;color:#aa89a5">
+    A LITTLE DREAM FOR YOU
+  </div>
+  <h1>Mom's<br>Dream Garden</h1>
+  <p>
+    Somewhere beyond the clouds,
+    there is a garden that belongs only to you.
+    Every flower holds a little message from my heart.
+  </p>
+  <button class="start" onclick="begin()">Enter my little dream ♡</button>
+</section>
+
+<section id="garden">
+
+  <div class="sky">
+    <div class="sun"></div>
+    <div class="cloud one">☁️</div>
+    <div class="cloud two">☁️</div>
+    <div class="cloud three">☁️</div>
+    <span class="star">✧</span>
+    <span class="star">✦</span>
+    <span class="star">✧</span>
+  </div>
+
+  <div class="hills">
+    <div class="hill back"></div>
+    <div class="hill"></div>
+    <div class="lake"></div>
+    <div class="tree left">🌳</div>
+    <div class="tree right">🌳</div>
+    <div class="hill front"></div>
+  </div>
+
+  <div class="garden-content">
+    <div class="garden-heading">
+      <div class="butterflies">🦋 ✨ 🦋</div>
+      <h2>A Garden Made for You</h2>
+      <p>
+        Take your time, Mom.<br>
+        Each flower has something special to tell you.
+      </p>
+    </div>
+
+    <div class="flower-stage" id="stage">
+      <div class="flower-label" id="flowerLabel"></div>
+
+      <button class="flower-button" id="flowerButton"
+        onclick="openFlower()">
+        <span class="petals"></span>
+        <span class="petals"></span>
+        <span class="petals"></span>
+        <span class="petals"></span>
+        <span class="petals"></span>
+        <span class="petals"></span>
+        <span class="flower-middle"></span>
+        <span class="stem"></span>
+        <span class="leaf"></span>
+      </button>
+
+      <div class="hint">Tap the flower to let it bloom ♡</div>
+    </div>
+
+    <div class="message" id="message">
+      <h2 id="messageTitle"></h2>
+      <p id="messageText"></p>
+      <button class="next" id="next" onclick="continueJourney()">
+        Next flower ♡
+      </button>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <div id="final">
+      <div class="bouquet">💐</div>
+      <h2>And You Are My Favourite Flower</h2>
+      <p>
+        If I could turn every reason I love you
+        into a flower, this garden would never be big enough.
+        <br><br>
+        Thank you for being my mom, my inspiration,
+        and such a beautiful part of my life.
+        <br><br>
+        I hope all your days are filled with
+        the same happiness you bring into mine.
+        <br><br>
+        I love you endlessly.
+        <br><br>
+        With all my love,<br>
+        Your daughter ♡
+      </p>
+    </div>
+
+    <footer>Made with love, just for you ♡</footer>
+  </div>
+</section>
+
+<script>
+const flowers = [
+  {
+    name: "🌸 My Safe Place",
+    color: "#eaa6c6",
+    heading: "#b8759a",
+    title: "My Safe Place",
+    text: "Mom, you are one of the most important people in my world. No matter how much I grow, I will always be your daughter. There is something so special about knowing I have you in my life. I love you more than words can explain."
+  },
+  {
+    name: "💜 Things I Never Say",
+    color: "#c9b0e9",
+    heading: "#9676b4",
+    title: "Things I Never Say",
+    text: "Sometimes I don't know how to express everything I feel. But I hope you know that I notice your love, your effort, and all the little things you do. Even when I don't say it, I appreciate you more than you know."
+  },
+  {
+    name: "🌼 My Biggest Dreams",
+    color: "#f2d58b",
+    heading: "#b18a45",
+    title: "My Biggest Dreams",
+    text: "I have so many dreams waiting for me. I want to learn, discover, succeed, and become someone who makes a difference. One of my favourite dreams is to see you smile when you watch me achieve the things I once only imagined."
+  },
+  {
+    name: "🩵 A Thousand Thank Yous",
+    color: "#a8d5e5",
+    heading: "#6999ae",
+    title: "A Thousand Thank Yous",
+    text: "Thank you for being part of my story. Thank you for your patience, your love, and all the things you do. I might not always have the perfect words, but I am grateful for you every single day."
+  },
+  {
+    name: "🌷 A Promise to You",
+    color: "#efa99b",
+    heading: "#b97970",
+    title: "A Promise to You",
+    text: "I promise to keep growing, learning, and working towards my dreams. I hope that one day I can make you proud and give you countless reasons to smile. Wherever life takes me, you will always have a special place in my heart."
+  }
+];
+
+let current = 0;
+let opened = false;
+
+function begin() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("garden").style.display = "block";
+  showFlower();
+  window.scrollTo(0,0);
+}
+
+function showFlower() {
+  opened = false;
+  const flower = flowers[current];
+
+  const button = document.getElementById("flowerButton");
+  button.classList.remove("opened");
+  button.style.setProperty("--flower", flower.color);
+  button.style.display = "block";
+
+  document.getElementById("flowerLabel").textContent = flower.name;
+  document.getElementById("message").style.display = "none";
+  document.getElementById("stage").style.display = "block";
+}
+
+function openFlower() {
+  if (opened) return;
+  opened = true;
+
+  const flower = flowers[current];
+  const button = document.getElementById("flowerButton");
+  button.classList.add("opened");
+
+  setTimeout(() => {
+    document.getElementById("messageTitle").textContent = flower.title;
+    document.getElementById("messageTitle").style.color = flower.heading;
+    document.getElementById("messageText").textContent = flower.text;
+    document.getElementById("message").style.display = "block";
+    document.getElementById("message").style.setProperty("--heading", flower.heading);
+
+    document.getElementById("progress").textContent =
+      "Flower " + (current + 1) + " of " + flowers.length;
+
+    document.getElementById("next").textContent =
+      current === flowers.length - 1
+      ? "Discover the final surprise ♡"
+      : "Next flower ♡";
+
+    document.getElementById("message").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 700);
+}
+
+function continueJourney() {
+  if (current < flowers.length - 1) {
+    current++;
+    showFlower();
+    document.getElementById("stage").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  } else {
+    document.getElementById("stage").style.display = "none";
+    document.getElementById("message").style.display = "none";
+    document.getElementById("final").style.display = "block";
+    document.getElementById("final").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+}
+</script>
+
+</body>
+</html>
